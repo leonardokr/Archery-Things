@@ -96,11 +96,11 @@ public abstract class PlayerMixin extends Avatar {
                         return selectedStack;
                     }
                     else{
-                        player.displayClientMessage(Component.translatable("message.archerythings.no_quiver_slot"), true);
+                        player.sendSystemMessage(Component.translatable("message.archerythings.no_quiver_slot"));
                     }
                 }
                 else{
-                    player.displayClientMessage(Component.translatable("message.archerythings.no_quiver_slot"), true);
+                    player.sendSystemMessage(Component.translatable("message.archerythings.no_quiver_slot"));
                 }
             }
         }

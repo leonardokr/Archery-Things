@@ -7,10 +7,10 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
 public class NetworkRegistries {
     public static void register() {
-        PayloadTypeRegistry.playC2S().register(ServerBoundQuiverMenuPacket.TYPE, ServerBoundQuiverMenuPacket.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ServerBoundQuiverMenuPacket.TYPE, ServerBoundQuiverMenuPacket.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ServerBoundQuiverMenuPacket.TYPE, ServerBoundQuiverMenuPacket::handle);
 
-        PayloadTypeRegistry.playC2S().register(ServerBoundSelectQuiverSlotPacket.TYPE, ServerBoundSelectQuiverSlotPacket.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ServerBoundSelectQuiverSlotPacket.TYPE, ServerBoundSelectQuiverSlotPacket.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ServerBoundSelectQuiverSlotPacket.TYPE, ServerBoundSelectQuiverSlotPacket::handle);
     }
 }

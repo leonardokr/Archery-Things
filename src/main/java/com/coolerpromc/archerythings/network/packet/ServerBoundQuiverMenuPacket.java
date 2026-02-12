@@ -5,7 +5,7 @@ import com.coolerpromc.archerythings.component.ModDataComponents;
 import com.coolerpromc.archerythings.item.ModItems;
 import com.coolerpromc.archerythings.screen.quiver.QuiverMenu;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -29,7 +29,7 @@ public record ServerBoundQuiverMenuPacket() implements CustomPacketPayload {
         context.server().execute(() -> {
             if (context.player() instanceof ServerPlayer player){
                 if (player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.QUIVER) || player.getItemBySlot(EquipmentSlot.CHEST).has(ModDataComponents.STORED_QUIVER) || player.getItemBySlot(EquipmentSlot.LEGS).has(ModDataComponents.STORED_QUIVER)){
-                    player.openMenu(new ExtendedScreenHandlerFactory<Optional<InteractionHand>>() {
+                    player.openMenu(new ExtendedMenuProvider<Optional<InteractionHand>>() {
                         @Override
                         public @Nullable AbstractContainerMenu createMenu(int i, Inventory inventory, Player player) {
                             return new QuiverMenu(i, inventory, player, null);

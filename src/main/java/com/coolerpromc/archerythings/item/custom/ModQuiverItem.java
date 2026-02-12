@@ -3,7 +3,7 @@ package com.coolerpromc.archerythings.item.custom;
 import com.coolerpromc.archerythings.ArcheryThings;
 import com.coolerpromc.archerythings.component.ModDataComponents;
 import com.coolerpromc.archerythings.screen.quiver.QuiverMenu;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -36,7 +36,7 @@ public class ModQuiverItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!player.isCrouching()){
             if (player instanceof ServerPlayer serverPlayer){
-                serverPlayer.openMenu(new ExtendedScreenHandlerFactory<Optional<InteractionHand>>() {
+                serverPlayer.openMenu(new ExtendedMenuProvider<Optional<InteractionHand>>() {
                     @Override
                     public @Nullable AbstractContainerMenu createMenu(int i, Inventory inventory, Player player) {
                         return new QuiverMenu(i, inventory, player, hand);

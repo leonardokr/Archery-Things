@@ -11,9 +11,9 @@ import com.coolerpromc.archerythings.screen.ModMenuTypes;
 import com.coolerpromc.archerythings.screen.quiver.QuiverScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.DrawItemStackOverlayCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.RenderItemDecorationsCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.core.component.DataComponents;
@@ -45,16 +45,16 @@ public class ArcheryThingsClient implements ClientModInitializer {
 
         MenuScreens.register(ModMenuTypes.QUIVER_MENU, QuiverScreen::new);
 
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.QUIVER, QuiverModel::createBodyLayer);
-        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.QUIVER_LEG, QuiverLegModel::createLegLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.QUIVER, QuiverModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(ModModelLayers.QUIVER_LEG, QuiverLegModel::createLegLayer);
 
-        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
+        LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityRenderer instanceof AvatarRenderer<?> renderer){
                 registrationHelper.register(new QuiverLayer<>(renderer, context.getModelSet()));
             }
         });
 
-        DrawItemStackOverlayCallback.EVENT.register((guiGraphics, textRenderer, item, x, y) -> {
+        RenderItemDecorationsCallback.EVENT.register((guiGraphics, textRenderer, item, x, y) -> {
             if (!(item.getItem() instanceof ModQuiverItem) && item.has(DataComponents.EQUIPPABLE) && (item.get(DataComponents.EQUIPPABLE).slot().equals(EquipmentSlot.CHEST) || item.get(DataComponents.EQUIPPABLE).slot().equals(EquipmentSlot.LEGS))){
                 if(item.has(ModDataComponents.STORED_QUIVER)){
                     guiGraphics.pose().pushMatrix();

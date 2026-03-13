@@ -11,7 +11,7 @@ import com.coolerpromc.archerythings.screen.ModMenuTypes;
 import com.coolerpromc.archerythings.screen.quiver.QuiverScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.RenderItemDecorationsCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.ExtractItemDecorationsCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -54,12 +54,12 @@ public class ArcheryThingsClient implements ClientModInitializer {
             }
         });
 
-        RenderItemDecorationsCallback.EVENT.register((guiGraphics, textRenderer, item, x, y) -> {
+        ExtractItemDecorationsCallback.EVENT.register((guiGraphics, textRenderer, item, x, y) -> {
             if (!(item.getItem() instanceof ModQuiverItem) && item.has(DataComponents.EQUIPPABLE) && (item.get(DataComponents.EQUIPPABLE).slot().equals(EquipmentSlot.CHEST) || item.get(DataComponents.EQUIPPABLE).slot().equals(EquipmentSlot.LEGS))){
                 if(item.has(ModDataComponents.STORED_QUIVER)){
                     guiGraphics.pose().pushMatrix();
                     guiGraphics.pose().scale(0.5f);
-                    guiGraphics.renderFakeItem(item.get(ModDataComponents.STORED_QUIVER).stack(), x * 2, y * 2);
+                    guiGraphics.fakeItem(item.get(ModDataComponents.STORED_QUIVER).stack(), x * 2, y * 2);
                     guiGraphics.pose().popMatrix();
                 }
             }

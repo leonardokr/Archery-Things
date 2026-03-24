@@ -63,10 +63,10 @@ publishing {
 	repositories {
         mavenLocal()
         maven {
-            url = findProperty("repsy_url")
+            url = findProperty("maven_url")
             credentials {
-                username = findProperty("repsy_username")
-                password = findProperty("repsy_password")
+                username = findProperty("maven_username")
+                password = findProperty("maven_password")
             }
         }
 	}
@@ -74,7 +74,7 @@ publishing {
 
 publishMods {
     file.set(jar.archiveFile)
-    type = BETA
+    type = STABLE
     modLoaders.add("fabric")
     changelog = file("changelog.md").text
     displayName = "archerythings-" + mod_version
@@ -82,7 +82,7 @@ publishMods {
     curseforge {
         projectId = "1418219"
         accessToken = findProperty("CF_TOKEN")
-        minecraftVersions.add("26.1-snapshot")
+        minecraftVersions.add(minecraft_version)
     }
 
     modrinth {
